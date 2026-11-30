@@ -91,6 +91,15 @@ describe("private overlay", () => {
     );
     expect(await runPrivate(["build"], options)).toBe(1);
     expect(output.at(-1)).toContain("src/assets/scene/scene.json");
+    await writeFile(
+      join(cwd, ".gitignore"),
+      `${await readFile(join(cwd, ".gitignore"), "utf8")}\n!/src/assets/scene/\n`,
+    );
+    await write(overlay, "scene/extra.json", "{}");
+    await cp(join(root, ".gitignore"), join(cwd, ".gitignore"));
+    expect(await runPrivate(["build"], options)).toBe(1);
+    expect(output.at(-1)).toContain("Unexpected overlay entry");
+    await rm(join(overlay, "scene/extra.json"));
     await cp(join(root, ".gitignore"), join(cwd, ".gitignore"));
     await write(cwd, "src/assets/scene/scene.json", "{}");
     execFileSync("git", ["add", "-f", "src/assets/scene/scene.json"], { cwd });

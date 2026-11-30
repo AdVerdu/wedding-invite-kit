@@ -121,6 +121,7 @@ async function listFiles(
   directory: string,
   allowed: (name: string) => boolean,
   required: string[] = [],
+  rejectUnexpected = true,
 ): Promise<string[]> {
   let entries: Dirent[] = [];
   try {
@@ -129,6 +130,11 @@ async function listFiles(
     entries = await readdir(directory, { withFileTypes: true });
   } catch (error) {
     if (!missing(error)) throw error;
+  }
+  if (rejectUnexpected && entries.some(({ name }) => !allowed(name))) {
+    throw new Error(
+      `Unexpected overlay entry in ${directory}. Use only the documented overlay paths.`,
+    );
   }
   const files = entries.filter(({ name }) => allowed(name));
   if (files.some((entry) => !entry.isFile())) {
@@ -152,7 +158,12 @@ async function initOverlay(overlay: string): Promise<void> {
   ]);
   for (const folder of ["content", "scene", "audio", "branding"]) {
     const directory = join(overlay, folder);
-    await listFiles(directory, () => false);
+    try {
+      if (!(await lstat(directory)).isDirectory())
+        throw new Error(`Overlay path must be a directory: ${directory}.`);
+    } catch (error) {
+      if (!missing(error)) throw error;
+    }
     await mkdir(directory, { recursive: true, mode: 0o700 });
   }
   for (const [file, contents] of [
@@ -170,7 +181,23 @@ async function initOverlay(overlay: string): Promise<void> {
 }
 
 async function overlayFiles(overlay: string): Promise<Map<string, string>> {
-  await listFiles(overlay, (name) => name === "key.txt", ["key.txt"]);
+  const rootEntries = await readdir(overlay, { withFileTypes: true });
+  const rootFolders = ["content", "scene", "audio", "branding"];
+  for (const entry of rootEntries) {
+    const valid = ["key.txt", "README.md"].includes(entry.name)
+      ? entry.isFile()
+      : rootFolders.includes(entry.name) && entry.isDirectory();
+    if (!valid)
+      throw new Error(
+        `Unexpected overlay entry: ${entry.name}. Use only the documented overlay paths.`,
+      );
+  }
+  for (const folder of rootFolders) {
+    if (!rootEntries.some((entry) => entry.name === folder && entry.isDirectory())) {
+      throw new Error(`Missing overlay directory: ${join(overlay, folder)}.`);
+    }
+  }
+  await listFiles(overlay, (name) => name === "key.txt", ["key.txt"], false);
   const files = new Map([[join(overlay, "key.txt"), "config/key.txt"]]);
   const groups = [
     {
