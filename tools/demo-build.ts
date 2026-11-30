@@ -12,16 +12,11 @@ const PRIVATE_PATHS = new Set([
   "coverage",
   "dist",
   "node_modules",
+  "private",
   "public/generated",
+  "src/assets/audio",
+  "tasks",
   "tmp",
-]);
-
-const PRIVATE_FILES = new Set([
-  "src/assets/audio/SOURCES.md",
-  "src/assets/scene/ATTRIBUTION.txt",
-  "src/assets/scene/scene.json",
-  "src/assets/scene/welcome-2d.webp",
-  "src/assets/scene/welcome.splat",
 ]);
 
 export const shouldCopyDemoPath = (root: string, source: string): boolean => {
@@ -32,10 +27,7 @@ export const shouldCopyDemoPath = (root: string, source: string): boolean => {
   if (PRIVATE_PATHS.has(path) || [...PRIVATE_PATHS].some((entry) => path.startsWith(`${entry}/`))) {
     return false;
   }
-  if (path === "src/assets/audio" || path.startsWith("src/assets/audio/")) {
-    return false;
-  }
-  if (PRIVATE_FILES.has(path)) {
+  if (path.startsWith("src/assets/scene/") && path !== "src/assets/scene/.gitkeep") {
     return false;
   }
   if (path === ".env" || path.startsWith(".env.")) {

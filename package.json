@@ -17,6 +17,8 @@
     "test:watch": "vitest",
     "content:encrypt": "tsx tools/content-crypto.ts encrypt",
     "demo:build": "tsx tools/demo-build.ts",
+    "private:init": "tsx tools/private.ts init",
+    "private:build": "tsx tools/private.ts build",
     "content:decrypt": "tsx tools/content-crypto.ts decrypt",
     "content:rotate": "tsx tools/content-crypto.ts rotate",
     "content:check": "tsx tools/check-content.ts",

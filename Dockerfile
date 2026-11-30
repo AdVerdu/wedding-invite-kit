@@ -5,12 +5,17 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM base AS dev
+FROM base AS tooling
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends git \
+  && rm -rf /var/lib/apt/lists/*
+
+FROM tooling AS dev
 COPY . .
 EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
 
-FROM base AS test
+FROM tooling AS test
 COPY . .
 CMD ["npm", "test"]
 

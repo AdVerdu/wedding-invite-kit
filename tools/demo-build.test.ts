@@ -17,6 +17,8 @@ describe("demo build filter", () => {
 
   it("excludes private and generated paths", () => {
     expect(allowed("config/key.txt")).toBe(false);
+    expect(allowed("private/key.txt")).toBe(false);
+    expect(allowed("private/content/content.es.yaml")).toBe(false);
     expect(allowed("public/generated/content.es.enc")).toBe(false);
     expect(allowed("OKF/06-next.md")).toBe(false);
     expect(allowed("tmp/demo-build")).toBe(false);
@@ -32,5 +34,6 @@ describe("demo build filter", () => {
     expect(allowed("src/assets/scene/welcome-2d.webp")).toBe(false);
     expect(allowed("src/assets/scene/scene.json")).toBe(false);
     expect(allowed("src/assets/scene/ATTRIBUTION.txt")).toBe(false);
+    expect(allowed("src/assets/scene/unused-photo.webp")).toBe(false);
   });
 });

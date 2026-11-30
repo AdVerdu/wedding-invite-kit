@@ -64,6 +64,7 @@ describe("checkDist", () => {
       "dist/.env": "SECRET=1",
       "dist/coverage/index.html": "",
       "dist/__fixtures__/content.json": "{}",
+      "dist/private/notes.txt": "overlay",
     });
 
     const result = await checkDist({ cwd });
@@ -81,6 +82,7 @@ describe("checkDist", () => {
           "Forbidden dist entry: .env.",
           "Forbidden dist entry: coverage.",
           "Forbidden dist entry: __fixtures__.",
+          "Forbidden dist entry: private.",
         ]),
       );
     }

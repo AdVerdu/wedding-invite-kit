@@ -2,7 +2,14 @@ import { readdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const FORBIDDEN_SEGMENTS = new Set(["__fixtures__", "__tests__", "tools", "config", "coverage"]);
+const FORBIDDEN_SEGMENTS = new Set([
+  "__fixtures__",
+  "__tests__",
+  "tools",
+  "config",
+  "coverage",
+  "private",
+]);
 const FORBIDDEN_EXTENSIONS = [".yaml", ".yml", ".pem", ".key"];
 const FORBIDDEN_NAMES = new Set(["key.txt"]);
 

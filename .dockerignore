@@ -2,6 +2,7 @@ node_modules
 dist
 tmp
 .git
+/private/
 config/*
 !config/branding
 !config/branding/**
