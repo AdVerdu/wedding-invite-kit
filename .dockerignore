@@ -1,0 +1,13 @@
+node_modules
+dist
+tmp
+.git
+config/*
+!config/branding
+!config/branding/**
+.env
+.env.*
+coverage
+*.log
+OKF
+*.md

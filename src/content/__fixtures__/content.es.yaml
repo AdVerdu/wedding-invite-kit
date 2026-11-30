@@ -1,0 +1,55 @@
+version: 1
+
+couple:
+  names: ["Ana", "Luis"]
+
+event:
+  date: "2027-06-12T17:00:00+02:00"
+  countdown:
+    labels:
+      days: "Días"
+      hours: "Horas"
+      minutes: "Minutos"
+    completed: "Gracias por acompañarnos"
+
+sections:
+  - id: story
+    title: "Nuestra historia"
+    blocks:
+      - type: paragraphs
+        paragraphs:
+          - "Nos conocimos en una tarde de primavera."
+          - "Desde entonces compartimos cada aventura."
+
+  - id: venue
+    title: "Ceremonia"
+    blocks:
+      - type: text
+        text: "La ceremonia se celebrará en un lugar de ejemplo."
+      - type: links
+        items:
+          - label: "Ver mapa"
+            href: "https://example.com/map"
+
+  - id: rsvp
+    type: rsvp
+    title: "Confirma tu asistencia"
+    tallyUrl: "https://tally.so/embed/example"
+    nameFieldId: "field_example"
+
+  - id: hotels
+    title: "Alojamiento"
+    blocks:
+      - type: list
+        items:
+          - label: "Hotel de ejemplo"
+            value: "A 10 minutos del lugar"
+            href: "https://example.com/hotel"
+
+  - id: faq
+    title: "Preguntas frecuentes"
+    blocks:
+      - type: faq
+        items:
+          - question: "¿Código de vestimenta?"
+            answer: "Formal."

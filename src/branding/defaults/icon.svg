@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dos anillos entrelazados">
+  <rect width="64" height="64" rx="12" fill="#0f0e0c"/>
+  <defs>
+    <mask id="right-ring-under">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="32" cy="20.46" r="3.6" fill="#000"/>
+      <circle cx="32" cy="43.54" r="3.6" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#c9a86a" stroke-width="5">
+    <circle cx="39" cy="32" r="13.5" mask="url(#right-ring-under)"/>
+    <circle cx="25" cy="32" r="13.5"/>
+  </g>
+</svg>

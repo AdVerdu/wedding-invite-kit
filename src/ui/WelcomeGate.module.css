@@ -1,0 +1,113 @@
+.screen {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 100dvh;
+  place-content: end start;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 76% 18%, rgba(201, 168, 106, 0.12), transparent 46%),
+    linear-gradient(
+      180deg,
+      rgba(15, 14, 12, 0.55),
+      rgba(15, 14, 12, 0.2) 35%,
+      rgba(15, 14, 12, 0.9)
+    );
+  color: var(--color-off-white);
+  text-align: left;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  max-width: 72rem;
+}
+
+.kicker {
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-off-white) 42%, transparent);
+  color: var(--color-off-white);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-3);
+  background: var(--color-gold);
+  vertical-align: middle;
+  content: "";
+}
+
+.names {
+  color: var(--color-off-white);
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 12vw, 9.5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.date {
+  color: var(--color-off-white);
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.8vw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.enter {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-7);
+  border: 1px solid var(--color-off-white);
+  border-radius: 0;
+  background: var(--color-off-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.enter:hover {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+.enter:focus-visible {
+  outline: 2px solid var(--color-off-white);
+  outline-offset: 4px;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--color-soft-grey);
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    transition: none;
+  }
+}

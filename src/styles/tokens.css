@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0f0e0c;
+  --color-surface: #1a1815;
+  --color-surface-alt: #1a1815;
+  --color-text: #f4efe7;
+  --color-muted: #b8afa2;
+  --color-accent: #c9a86a;
+
+  --color-charcoal: #0f0e0c;
+  --color-off-white: #f4efe7;
+  --color-white: #ffffff;
+  --color-soft-grey: #b8afa2;
+  --color-gold: #c9a86a;
+
+  --font-display: "Bodoni MT", Didot, "Bodoni 72", "Times New Roman", serif;
+  --font-body: "Avenir Next", Avenir, "Century Gothic", Futura, "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

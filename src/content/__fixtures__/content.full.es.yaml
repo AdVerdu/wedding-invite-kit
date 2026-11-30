@@ -1,0 +1,82 @@
+version: 1
+sectionNumbers: true
+
+couple:
+  names: ["Ana", "Luis"]
+
+event:
+  date: "2027-06-12T17:00:00+02:00"
+  countdown:
+    labels:
+      days: "Días"
+      hours: "Horas"
+      minutes: "Minutos"
+    completed: "Gracias por acompañarnos"
+
+sections:
+  - id: story
+    title: "Nuestra historia"
+    blocks:
+      - type: paragraphs
+        paragraphs:
+          - "Primer párrafo de ejemplo."
+          - "Segundo párrafo de ejemplo."
+
+  - id: details
+    title: "Detalles"
+    blocks:
+      - type: text
+        text: "Texto de ejemplo para la sección de detalles."
+
+  - id: schedule
+    title: "Plan"
+    blocks:
+      - type: list
+        items:
+          - label: "Ceremonia"
+            value: "17:00"
+          - label: "Mapa"
+            value: "Lugar de ejemplo"
+            href: "https://example.com/map"
+
+  - id: links
+    title: "Enlaces"
+    blocks:
+      - type: links
+        items:
+          - label: "Web de ejemplo"
+            href: "https://example.com"
+          - label: "Correo de ejemplo"
+            href: "mailto:example@example.com"
+
+  - id: rsvp
+    type: rsvp
+    title: "Confirma tu asistencia"
+    tallyUrl: "https://tally.so/embed/examplefull"
+    nameFieldId: "field_full"
+    attendance:
+      fieldId: "field_attendance"
+      acceptedValues:
+        - "Yes, with pleasure!"
+      declinedValues:
+        - "Regretfully decline"
+    messages:
+      accepted: "¡Qué alegría, {name}! Nos vemos en la boda. 🥂"
+      declined: "Te echaremos de menos, {name}. Gracias por avisarnos. 🤍"
+      generic: "Gracias por responder. ✨"
+
+  - id: faq
+    title: "Preguntas frecuentes"
+    blocks:
+      - type: faq
+        items:
+          - question: "¿Código de vestimenta?"
+            answer: "Formal."
+          - question: "¿Hay aparcamiento?"
+            answer: "Sí, de ejemplo."
+
+  - id: gifts
+    title: "Regalos"
+    blocks:
+      - type: text
+        text: "Sección de ejemplo para regalos. Datos bancarios de ejemplo: IBAN XX00 0000 0000 0000 0000."

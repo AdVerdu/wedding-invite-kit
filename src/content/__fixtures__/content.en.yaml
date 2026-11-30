@@ -1,0 +1,53 @@
+version: 1
+
+couple:
+  names: ["Ana", "Luis"]
+
+event:
+  date: "2027-06-12T17:00:00+02:00"
+  countdown:
+    labels:
+      days: "Days"
+      hours: "Hours"
+      minutes: "Minutes"
+    completed: "Thank you for being with us"
+
+sections:
+  - id: story
+    title: "Our story"
+    blocks:
+      - type: paragraphs
+        paragraphs:
+          - "We met on a spring afternoon."
+          - "Since then we have shared every adventure."
+
+  - id: venue
+    title: "Ceremony"
+    blocks:
+      - type: text
+        text: "The ceremony will take place at an example venue."
+      - type: links
+        items:
+          - label: "View map"
+            href: "https://example.com/map"
+
+  - id: rsvp
+    type: rsvp
+    title: "RSVP"
+
+  - id: hotels
+    title: "Where to stay"
+    blocks:
+      - type: list
+        items:
+          - label: "Example Hotel"
+            value: "10 minutes from the venue"
+            href: "https://example.com/hotel"
+
+  - id: faq
+    title: "FAQ"
+    blocks:
+      - type: faq
+        items:
+          - question: "What is the dress code?"
+            answer: "Formal."
