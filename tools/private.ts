@@ -23,7 +23,7 @@ import { runContentCrypto } from "./content-crypto";
 import { generateKey } from "./encrypt";
 
 const CONTENT_FILES = ["content.es.yaml", "content.en.yaml"];
-const SCENE_FILES = ["welcome.splat", "welcome-2d.webp", "scene.json"];
+const SCENE_FILES = ["welcome.splat", "welcome-2d.webp", "scene.json", "ATTRIBUTION.txt"];
 const BRANDING_FILES = BRANDING_SLOTS.flatMap((slot) =>
   BRANDING_SPECS[slot].candidates.map(({ file }) => file),
 );

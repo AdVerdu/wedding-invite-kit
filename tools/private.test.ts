@@ -144,6 +144,8 @@ describe("private overlay", () => {
       "audio/fake.mp3",
       Buffer.concat([Buffer.from([0xff, 0xfb, 0x98, 0xc4]), Buffer.alloc(5000)]),
     );
+    await write(overlay, "audio/SOURCES.md", "# Synthetic audio source\n");
+    await write(overlay, "scene/ATTRIBUTION.txt", "Synthetic scene attribution.\n");
     const icon =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/></svg>';
     await write(overlay, "branding/icon.svg", icon);
